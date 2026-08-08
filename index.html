@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benefícios ao Servidor Público — Painel Estratégico Interativo | Strategos AI Consulting</title>
+<style>
+:root{
+  --navy:#0F1A2C; --navy-2:#152540; --navy-3:#1C3050;
+  --gold:#C9A861; --gold-soft:rgba(201,168,97,.16);
+  --cream:#F8F5EE; --slate:#93A0B4; --line:rgba(248,245,238,.12);
+  --ok:#7FB394;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--navy);color:var(--cream);font-family:var(--sans);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(248,245,238,.028) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(248,245,238,.028) 1px,transparent 1px);
+  background-size:84px 84px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+h1,h2,h3{font-weight:600;letter-spacing:-.015em;line-height:1.14}
+h2{font-size:clamp(25px,2.9vw,36px);margin-bottom:10px}
+h3{font-size:20px;margin-bottom:8px}
+p{color:rgba(248,245,238,.8)}
+b,strong{color:var(--cream);font-weight:600}
+.eyebrow{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.lead{font-family:var(--serif);font-style:italic;font-size:clamp(17px,2vw,21px);color:rgba(248,245,238,.72);
+  line-height:1.55;max-width:70ch;margin-top:14px}
+.rule{width:56px;height:2px;background:var(--gold);margin:16px 0 26px}
+section{padding:84px 0;border-top:1px solid var(--line)}
+.muted{color:var(--slate);font-size:13.5px;line-height:1.6}
+
+/* ---------- topbar ---------- */
+header.bar{position:sticky;top:0;z-index:50;background:rgba(15,26,44,.93);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.mark{width:26px;height:26px;position:relative;flex-shrink:0}
+.mark i{position:absolute;background:var(--cream);display:block}
+.mark .a{left:0;top:0;width:19px;height:6px}
+.mark .b{left:7px;top:10px;width:12px;height:6px}
+.mark .c{left:0;top:20px;width:19px;height:6px}
+.mark .d{right:0;top:0;width:5px;height:5px;background:var(--gold)}
+.brandname{font-family:var(--serif);font-size:19px;letter-spacing:.24em}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--slate);text-decoration:none;font-size:12.5px;padding:7px 11px;border-radius:3px;
+  white-space:nowrap;letter-spacing:.04em;transition:.18s}
+nav a:hover,nav a.on{color:var(--cream);background:rgba(248,245,238,.07)}
+nav a.on{box-shadow:inset 0 -2px 0 var(--gold)}
+
+/* ---------- hero ---------- */
+.hero{padding:74px 0 68px;border-top:none}
+.hero h1{font-size:clamp(30px,4.2vw,52px);margin:16px 0 0;max-width:16ch}
+.hero h1 .g{color:var(--gold)}
+.heroGrid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end}
+.bigstat{border:1px solid var(--gold);background:linear-gradient(180deg,rgba(201,168,97,.09),transparent);
+  padding:26px}
+.bigstat .v{font-family:var(--serif);font-size:46px;line-height:1;color:var(--cream)}
+.bigstat .l{font-size:10.5px;letter-spacing:.22em;color:var(--gold);font-weight:700;margin:10px 0 8px}
+.bigstat .d{font-size:13.5px;color:var(--slate);line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{border:1px solid var(--line);padding:8px 14px;font-size:12.5px;color:rgba(248,245,238,.82);
+  border-radius:99px;background:rgba(248,245,238,.04)}
+.chip b{color:var(--gold)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--line);background:rgba(248,245,238,.035);padding:22px}
+.card h4{font-size:15.5px;margin-bottom:7px;display:flex;align-items:center;gap:9px}
+.card h4 .dot{width:7px;height:7px;background:var(--gold);flex-shrink:0}
+.card p{font-size:14px;color:rgba(248,245,238,.72)}
+.card .k{font-family:var(--serif);font-size:32px;color:var(--gold);line-height:1;margin-bottom:6px}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+th{text-align:left;font-size:10.5px;letter-spacing:.15em;color:var(--gold);font-weight:700;
+  padding:10px 14px;border-bottom:1px solid var(--gold);text-transform:uppercase}
+td{padding:11px 14px;border-bottom:1px solid var(--line);color:rgba(248,245,238,.78);vertical-align:top}
+td:first-child{color:var(--cream);font-weight:600}
+tbody tr:hover td{background:rgba(248,245,238,.04)}
+.tblScroll{overflow-x:auto}
+
+/* ---------- seletor de cenário ---------- */
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.pk{border:1px solid var(--line);background:rgba(248,245,238,.035);padding:20px;text-align:left;
+  cursor:pointer;font-family:inherit;color:inherit;transition:.2s}
+.pk:hover{border-color:rgba(201,168,97,.6);background:rgba(248,245,238,.06)}
+.pk.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(201,168,97,.14),transparent)}
+.pk .tag{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:700;display:block;margin-bottom:9px}
+.pk .t{font-size:15.5px;font-weight:600;line-height:1.3;display:block}
+.pk:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.detail{border:1px solid var(--gold);padding:26px;margin-top:16px;
+  background:linear-gradient(180deg,rgba(201,168,97,.08),transparent);min-height:180px}
+.detail .tag{font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.detail h3{margin:10px 0 6px}
+.detail ul{list-style:none;margin-top:16px}
+.detail li{padding-left:18px;position:relative;margin-bottom:10px;font-size:14px;color:rgba(248,245,238,.78)}
+.detail li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--gold)}
+
+/* ---------- matriz de preço ---------- */
+.matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px;max-width:620px}
+.mx{border:1px solid var(--line);background:rgba(248,245,238,.035);padding:18px;cursor:pointer;
+  font-family:inherit;color:inherit;text-align:left;transition:.2s}
+.mx:hover{border-color:rgba(201,168,97,.6)}
+.mx.on{border-color:var(--gold);background:rgba(201,168,97,.13)}
+.mx .a{font-size:15px;font-weight:600;display:block}
+.mx .b{font-size:12.5px;color:var(--slate);display:block;margin-top:5px}
+.mx:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mxOut{border-left:2px solid var(--gold);padding-left:16px;margin-top:20px;font-size:14.5px;max-width:70ch}
+
+/* ---------- simulador ---------- */
+.sim{display:grid;grid-template-columns:340px 1fr;gap:34px;margin-top:34px;align-items:start}
+.panel{border:1px solid var(--line);background:rgba(248,245,238,.04);padding:24px;position:sticky;top:82px}
+.ctrl{margin-bottom:22px}
+.ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;
+  letter-spacing:.06em;color:var(--slate);margin-bottom:9px;gap:10px}
+.ctrl label b{font-family:var(--serif);font-size:21px;color:var(--gold);font-weight:400;white-space:nowrap}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:2px;background:var(--line);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--gold);
+  border-radius:50%;cursor:pointer;border:3px solid var(--navy);box-shadow:0 0 0 1px var(--gold)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--gold);border-radius:50%;
+  cursor:pointer;border:3px solid var(--navy);box-shadow:0 0 0 1px var(--gold)}
+input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--gold-soft)}
+.scen{display:flex;gap:6px;margin-bottom:22px}
+.scen button{flex:1;background:transparent;border:1px solid var(--line);color:var(--slate);
+  padding:9px 4px;font-size:12px;cursor:pointer;font-family:inherit;letter-spacing:.05em;transition:.18s}
+.scen button:hover{color:var(--cream);border-color:rgba(248,245,238,.3)}
+.scen button.on{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.sepctrl{border-top:1px solid var(--line);padding-top:20px;margin-top:4px}
+.sepctrl .eyebrow{display:block;margin-bottom:16px}
+.out{display:grid;gap:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{border:1px solid var(--line);padding:18px;background:rgba(248,245,238,.03)}
+.kpi .v{font-family:var(--serif);font-size:30px;line-height:1.05;color:var(--cream)}
+.kpi .v small{font-size:15px;color:var(--slate)}
+.kpi .l{font-size:10px;letter-spacing:.17em;color:var(--gold);font-weight:700;margin-top:8px}
+.block{border:1px solid var(--line);padding:22px;background:rgba(248,245,238,.03)}
+.block h4{font-size:13px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.stack{display:flex;height:34px;width:100%;overflow:hidden;border-radius:2px;background:rgba(248,245,238,.05)}
+.stack div{transition:width .5s cubic-bezier(.4,0,.2,1)}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px;margin-top:16px;font-size:13.5px}
+.legend div{display:flex;align-items:center;gap:9px;justify-content:space-between;
+  border-bottom:1px dotted var(--line);padding-bottom:6px}
+.legend .nm{display:flex;align-items:center;gap:9px;color:rgba(248,245,238,.8)}
+.legend i{width:10px;height:10px;display:block;flex-shrink:0}
+.legend .val{font-family:var(--serif);color:var(--cream);font-size:16px}
+.flowrow{display:flex;align-items:center;gap:14px;margin-bottom:11px}
+.flowrow .nm{width:210px;font-size:13.5px;color:rgba(248,245,238,.82);flex-shrink:0}
+.flowbar{flex:1;height:20px;background:rgba(248,245,238,.05);position:relative;overflow:hidden}
+.flowbar i{position:absolute;left:0;top:0;bottom:0;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.flowrow .qt{width:126px;text-align:right;font-family:var(--serif);font-size:16px;color:var(--cream);flex-shrink:0}
+.disclaim{font-size:12px;color:var(--slate);line-height:1.6;border-left:2px solid var(--gold);padding-left:14px}
+
+/* ---------- timeline ---------- */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:40px;position:relative}
+.tl::before{content:"";position:absolute;top:13px;left:8%;right:8%;height:1px;background:var(--line)}
+.tlItem{text-align:center;padding:0 8px;position:relative}
+.tlItem .pt{width:27px;height:27px;border-radius:50%;border:1px solid var(--gold);background:var(--navy);
+  margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);
+  font-size:14px;color:var(--gold);position:relative;z-index:2}
+.tlItem.done .pt{background:var(--gold);color:var(--navy)}
+.tlItem b{display:block;font-size:13.5px;margin-bottom:4px}
+.tlItem span{font-size:12px;color:var(--slate);line-height:1.5;display:block}
+
+/* ---------- accordions ---------- */
+details{border:1px solid var(--line);margin-bottom:10px;background:rgba(248,245,238,.03)}
+summary{padding:15px 20px;cursor:pointer;font-size:15px;display:flex;justify-content:space-between;
+  align-items:center;gap:14px;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:20px;font-weight:400;flex-shrink:0}
+details[open] summary::after{content:"–"}
+details p{padding:0 20px 18px;font-size:14px}
+
+/* ---------- footer ---------- */
+footer{background:var(--navy-2);border-top:1px solid var(--line);padding:56px 0 40px;position:relative;z-index:1}
+.fgrid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-end}
+.fname{font-family:var(--serif);font-size:24px}
+.frole{font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin:6px 0 12px}
+.fcontact{font-size:14px;color:rgba(248,245,238,.78);line-height:1.8}
+.fnote{font-size:12px;color:var(--slate);text-align:right;line-height:1.7;max-width:340px}
+
+@media (max-width:960px){
+  .heroGrid,.sim,.g4,.g3,.g2,.pick,.matrix{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .panel{position:static}
+  .tl{grid-template-columns:1fr;gap:20px}
+  .tl::before{display:none}
+  .tlItem{text-align:left;display:grid;grid-template-columns:40px 1fr;gap:12px}
+  .tlItem .pt{margin:0}
+  .legend{grid-template-columns:1fr}
+  .flowrow .nm{width:132px;font-size:12.5px}
+  .flowrow .qt{width:98px;font-size:14px}
+  section{padding:60px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff;color:#111}nav,.panel{display:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></span>
+      <span class="brandname">STRATEGOS</span>
+    </div>
+    <nav id="nav">
+      <a href="#universo">Universo</a>
+      <a href="#saude">Saúde · IPM</a>
+      <a href="#funeral">Funeral · Seplag</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#comparativo">Comparativo</a>
+      <a href="#objecoes">Objeções</a>
+      <a href="#rota">Rota</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="heroGrid">
+      <div>
+        <div class="eyebrow">Painel de habilitação comercial · Benefícios ao servidor público</div>
+        <h1>Dois credenciamentos abertos<br><span class="g">Fortaleza e Ceará</span></h1>
+        <p class="lead">Plano de saúde para os servidores do Município e auxílio funeral para os servidores do
+        Estado. Credenciamento não é licitação de preço: quem se habilita disputa a base servidor a servidor —
+        e ganha quem tiver produto simples, tabela clara e comunicação organizada.</p>
+        <div class="chips">
+          <span class="chip"><b>IPM</b> credencia a frente de saúde</span>
+          <span class="chip"><b>Seplag</b> credencia o auxílio funeral</span>
+          <span class="chip"><b>Faixa única</b> sem reajuste por idade</span>
+          <span class="chip"><b>R$ 0</b> de risco de caixa público</span>
+        </div>
+      </div>
+      <div class="bigstat">
+        <div class="v">289 mil</div>
+        <div class="l">TITULARES NAS DUAS BASES</div>
+        <div class="d">64 mil servidores municipais de Fortaleza e 225 mil servidores estaduais, entre ativos,
+        inativos e pensionistas — antes de contar dependentes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= UNIVERSO ======================= -->
+<section id="universo">
+  <div class="wrap">
+    <div class="eyebrow">01 · O universo</div>
+    <div class="rule"></div>
+    <h2>Duas bases cativas,<br>com folha estável e adesão individual.</h2>
+    <p class="lead">Servidor público efetivo é a base de melhor previsibilidade que existe para produto de
+    benefício: renda estável, permanência longa e canal institucional de comunicação.</p>
+
+    <div class="grid g4" style="margin-top:36px">
+      <div class="card"><div class="k">47 mil</div><h4>Municipais ativos</h4>
+        <p>Servidores efetivos e ativos da Prefeitura de Fortaleza — núcleo da frente de saúde.</p></div>
+      <div class="card"><div class="k">17 mil</div><h4>Municipais inativos</h4>
+        <p>Inativos e pensionistas do Município, elegíveis pelo mesmo credenciamento do IPM.</p></div>
+      <div class="card"><div class="k">140 mil</div><h4>Estaduais ativos</h4>
+        <p>Servidores efetivos e ativos do Estado do Ceará — núcleo da frente de auxílio funeral.</p></div>
+      <div class="card"><div class="k">85 mil</div><h4>Estaduais inativos</h4>
+        <p>Inativos e pensionistas do Estado, público de altíssima aderência ao produto funeral.</p></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:26px">
+      <div class="card" style="border-color:var(--gold)">
+        <h4><span class="dot"></span>O que o poder público faz</h4>
+        <p>Abre e conduz o credenciamento, e dá o <b>apoio institucional e formal</b> ao projeto. Na frente de
+        saúde, a Prefeitura não entra na relação financeira em nenhum ponto.</p>
+      </div>
+      <div class="card" style="border-color:var(--gold)">
+        <h4><span class="dot"></span>O que o credenciado faz</h4>
+        <p>Oferta o produto, cobra, fatura e atende. <b>Todo o ônus e todo o bônus da cobrança</b> ficam entre
+        a administradora ou operadora e o servidor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SAÚDE ======================= -->
+<section id="saude">
+  <div class="wrap">
+    <div class="eyebrow">02 · Frente 01 — Plano de saúde</div>
+    <div class="rule"></div>
+    <h2>Credenciamento amplo pelo IPM</h2>
+    <p class="lead">O Instituto de Previdência do Município abre o credenciamento para que operadoras e
+    administradoras se cadastrem e ofertem seus planos e soluções diretamente aos servidores. Clique em um
+    cenário para ver como ele funciona na prática.</p>
+
+    <div class="pick" role="group" aria-label="Cenários da frente de saúde">
+      <button class="pk on" type="button" data-cen="a"><span class="tag">Cenário A</span>
+        <span class="t">Boletagem direta ao servidor</span></button>
+      <button class="pk" type="button" data-cen="b"><span class="tag">Cenário B</span>
+        <span class="t">Complementaridade ao instituto de saúde</span></button>
+      <button class="pk" type="button" data-cen="c"><span class="tag">Cenário C</span>
+        <span class="t">Faixa única de valor</span></button>
+    </div>
+    <div class="detail" id="cenDetail" aria-live="polite"></div>
+
+    <h3 style="margin-top:52px">A tabela tem só duas variáveis</h3>
+    <p style="max-width:70ch">O valor é praticado em <b>faixa única, válida para qualquer faixa etária</b>.
+    A diferenciação ocorre apenas na acomodação e na coparticipação — quatro combinações no total.
+    Selecione uma delas:</p>
+
+    <div class="matrix" role="group" aria-label="Combinações de acomodação e coparticipação">
+      <button class="mx on" type="button" data-mx="ap-com"><span class="a">Apartamento · com coparticipação</span>
+        <span class="b">Mensalidade menor, uso pago na utilização</span></button>
+      <button class="mx" type="button" data-mx="ap-sem"><span class="a">Apartamento · sem coparticipação</span>
+        <span class="b">Mensalidade maior, uso livre</span></button>
+      <button class="mx" type="button" data-mx="ef-com"><span class="a">Enfermaria · com coparticipação</span>
+        <span class="b">Porta de entrada do produto</span></button>
+      <button class="mx" type="button" data-mx="ef-sem"><span class="a">Enfermaria · sem coparticipação</span>
+        <span class="b">Equilíbrio entre preço e previsibilidade</span></button>
+    </div>
+    <p class="mxOut" id="mxOut"></p>
+
+    <h3 style="margin-top:52px">Estrutura do produto</h3>
+    <div class="tblScroll">
+      <table>
+        <thead><tr><th>Variável</th><th>Como funciona</th><th>Efeito comercial</th></tr></thead>
+        <tbody>
+          <tr><td>Faixa etária</td><td>Não se aplica — valor único para qualquer idade</td><td>Elimina o reajuste por mudança de faixa, principal motivo de cancelamento</td></tr>
+          <tr><td>Acomodação</td><td>Apartamento ou enfermaria</td><td>Define os dois patamares principais de tabela</td></tr>
+          <tr><td>Coparticipação</td><td>Com ou sem, em ambas as acomodações</td><td>Desdobra cada patamar em duas versões</td></tr>
+          <tr><td>Cobrança</td><td>Boletagem direta ao servidor</td><td>Sem dependência de averbação em folha</td></tr>
+          <tr><td>Risco de inadimplência</td><td>Integralmente do credenciado</td><td>Exige régua de cobrança própria e retenção ativa</td></tr>
+          <tr><td>Papel da Prefeitura</td><td>Apoio institucional e formal</td><td>Credibilidade na comunicação, sem envolvimento financeiro</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:30px;border-color:var(--gold)">
+      <h4><span class="dot"></span>Estágio do projeto</h4>
+      <p>O projeto já está <b>autorizado e aprovado pela estrutura de governo municipal</b> e se encontra em
+      fase final de conclusão. Os termos remanescentes serão definidos em reunião com o secretário responsável
+      pelo projeto — é essa reunião que fixa o desenho final e o calendário de abertura.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FUNERAL ======================= -->
+<section id="funeral">
+  <div class="wrap">
+    <div class="eyebrow">03 · Frente 02 — Auxílio funeral</div>
+    <div class="rule"></div>
+    <h2>Credenciamento pela Seplag,<br>com decreto já vigente.</h2>
+    <p class="lead">O caminho jurídico está aberto: o credenciamento se apoia em decreto ativo da Seplag —
+    não depende de novo ato normativo para começar.</p>
+
+    <div class="grid g3" style="margin-top:36px">
+      <div class="card"><div class="k">R$ 47,90</div><h4>Mensalidade por titular</h4>
+        <p>Ticket único, sem escalonamento por idade ou por composição familiar.</p></div>
+      <div class="card"><div class="k">até 9</div><h4>Vidas por plano</h4>
+        <p>Um único contrato cobre o núcleo familiar inteiro do servidor.</p></div>
+      <div class="card"><div class="k">R$ 5,32</div><h4>Custo por vida coberta</h4>
+        <p>Quando o titular usa as nove vidas — o argumento que converte na porta.</p></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:26px">
+      <div class="card">
+        <h4><span class="dot"></span>Por que este produto vende</h4>
+        <p>Ticket baixo o suficiente para não competir com o orçamento doméstico, cobertura familiar ampla e
+        decisão de compra rápida — não exige comparação de rede nem análise de carência complexa. É o benefício
+        de menor atrito de venda dentro de uma base de servidores.</p>
+      </div>
+      <div class="card">
+        <h4><span class="dot"></span>Onde a disputa é vencida</h4>
+        <p>Em credenciamento aberto, a habilitação é igual para todos. O que separa os concorrentes é a
+        capacidade de chegar ao servidor. O <b>planejamento de comunicação estratégica será executado por
+        empresas do grupo</b>, em apoio direto à força de vendas — essa é a vantagem competitiva do arranjo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SIMULADOR ======================= -->
+<section id="simulador">
+  <div class="wrap">
+    <div class="eyebrow">04 · Simulador de penetração</div>
+    <div class="rule"></div>
+    <h2>Mova a adesão. Veja a operação responder.</h2>
+    <p class="lead">Modelo aberto de referência comercial. As bases de servidores são dados do projeto; as taxas
+    de adesão, o ticket de saúde e a média de vidas são <i>premissas ajustáveis</i> para dimensionar o esforço.</p>
+
+    <div class="sim">
+      <div class="panel">
+        <div class="eyebrow" style="margin-bottom:14px">Cenário de penetração</div>
+        <div class="scen" role="group" aria-label="Cenários pré-definidos">
+          <button data-s="5" data-f="8" type="button">Conservador</button>
+          <button data-s="12" data-f="20" class="on" type="button">Base</button>
+          <button data-s="25" data-f="40" type="button">Expansão</button>
+        </div>
+
+        <div class="sepctrl" style="border-top:none;padding-top:0">
+          <span class="eyebrow">Frente de saúde · IPM</span>
+          <div class="ctrl">
+            <label for="adS">Adesão sobre 64 mil titulares <b><span id="vAdS">12</span>%</b></label>
+            <input type="range" id="adS" min="1" max="60" step="1" value="12">
+          </div>
+          <div class="ctrl">
+            <label for="vidasS">Vidas por titular <b><span id="vVidasS">1,8</span></b></label>
+            <input type="range" id="vidasS" min="10" max="40" step="1" value="18">
+          </div>
+          <div class="ctrl">
+            <label for="ticketS">Ticket médio por vida <b>R$ <span id="vTicketS">260</span></b></label>
+            <input type="range" id="ticketS" min="80" max="700" step="10" value="260">
+          </div>
+        </div>
+
+        <div class="sepctrl">
+          <span class="eyebrow">Frente funeral · Seplag</span>
+          <div class="ctrl">
+            <label for="adF">Adesão sobre 225 mil titulares <b><span id="vAdF">20</span>%</b></label>
+            <input type="range" id="adF" min="1" max="60" step="1" value="20">
+          </div>
+          <div class="ctrl">
+            <label for="vidasF">Vidas cobertas por plano <b><span id="vVidasF">4,0</span></b></label>
+            <input type="range" id="vidasF" min="10" max="90" step="5" value="40">
+          </div>
+          <p class="muted">Mensalidade fixa de R$ 47,90 por titular, conforme o produto definido.</p>
+        </div>
+      </div>
+
+      <div class="out">
+        <div class="kpis">
+          <div class="kpi"><div class="v" id="kMes">—</div><div class="l">RECEITA MENSAL COMBINADA</div></div>
+          <div class="kpi"><div class="v" id="kAno">—</div><div class="l">RECEITA ANUALIZADA</div></div>
+          <div class="kpi"><div class="v" id="kTit">—</div><div class="l">TITULARES ADERENTES</div></div>
+          <div class="kpi"><div class="v" id="kVidas">—</div><div class="l">VIDAS COBERTAS</div></div>
+        </div>
+
+        <div class="block">
+          <h4>Composição da receita mensal</h4>
+          <div class="stack" id="stack" role="img" aria-label="Composição da receita mensal por frente"></div>
+          <div class="legend" id="legend"></div>
+        </div>
+
+        <div class="block">
+          <h4>Penetração sobre as bases</h4>
+          <div id="flows"></div>
+        </div>
+
+        <div class="block">
+          <h4>Leitura de esforço comercial</h4>
+          <div class="grid g3" style="gap:14px">
+            <div><div style="font-family:var(--serif);font-size:28px;color:var(--gold)" id="kAdesoes">—</div>
+              <p class="muted">Adesões a conquistar para atingir o cenário</p></div>
+            <div><div style="font-family:var(--serif);font-size:28px;color:var(--gold)" id="kMeta">—</div>
+              <p class="muted">Adesões por mês em uma campanha de 12 meses</p></div>
+            <div><div style="font-family:var(--serif);font-size:28px;color:var(--gold)" id="kTicket">—</div>
+              <p class="muted">Ticket médio combinado por titular aderente</p></div>
+          </div>
+        </div>
+
+        <p class="disclaim">Faixas indicativas para estruturação comercial. As bases de servidores são as
+        informadas pelo projeto; adesão, ticket de saúde e média de vidas são premissas do usuário e não
+        constituem projeção de receita auditada. A tabela definitiva de saúde é fixada pela operadora
+        credenciada no ato do credenciamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= COMPARATIVO ======================= -->
+<section id="comparativo">
+  <div class="wrap">
+    <div class="eyebrow">05 · Comparativo</div>
+    <div class="rule"></div>
+    <h2>As duas frentes lado a lado</h2>
+    <p class="lead">Entes, instrumentos e produtos distintos — com a mesma lógica de fundo: adesão individual
+    do servidor e nenhum risco de caixa para o poder público.</p>
+
+    <div class="tblScroll">
+      <table>
+        <thead><tr><th>Dimensão</th><th>Frente 01 — Plano de saúde</th><th>Frente 02 — Auxílio funeral</th></tr></thead>
+        <tbody>
+          <tr><td>Ente credenciante</td><td>IPM — Instituto de Previdência Municipal</td><td>Seplag — Governo do Estado do Ceará</td></tr>
+          <tr><td>Base territorial</td><td>Município de Fortaleza</td><td>Estado do Ceará</td></tr>
+          <tr><td>Efetivos ativos</td><td>47.000</td><td>140.000</td></tr>
+          <tr><td>Inativos e pensionistas</td><td>17.000</td><td>85.000</td></tr>
+          <tr><td>Universo titular</td><td>64.000</td><td>225.000</td></tr>
+          <tr><td>Objeto</td><td>Credenciamento amplo de operadoras e administradoras de plano de saúde</td><td>Credenciamento para oferta de plano de auxílio funeral</td></tr>
+          <tr><td>Precificação</td><td>Faixa única; varia só por acomodação e coparticipação</td><td>R$ 47,90 por titular, com até 9 vidas</td></tr>
+          <tr><td>Base jurídica</td><td>Credenciamento conduzido pelo IPM, com apoio institucional do Município</td><td>Decreto ativo da Seplag</td></tr>
+          <tr><td>Cobrança</td><td>Direta ao servidor, entre credenciado e servidor</td><td>Direta ao servidor</td></tr>
+          <tr><td>Estágio</td><td>Autorizado e aprovado; fase final, a definir em reunião com o secretário responsável</td><td>Instrumento vigente; pronto para estruturação comercial</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= OBJEÇÕES ======================= -->
+<section id="objecoes">
+  <div class="wrap">
+    <div class="eyebrow">06 · Objeções</div>
+    <div class="rule"></div>
+    <h2>Cada objeção tem endereço</h2>
+    <p class="lead">O aliado que chega ao decisor com as respostas prontas encurta o ciclo. Estas são as seis
+    perguntas que aparecem em toda mesa.</p>
+
+    <div style="margin-top:32px">
+      <details><summary>“Sem desconto em folha, a inadimplência não inviabiliza?”</summary>
+        <p>A boletagem direta é uma escolha de desenho, não uma falha: mantém a Prefeitura fora da relação
+        financeira e acelera a abertura do credenciamento. O tratamento é comercial — régua de cobrança,
+        débito automático como opção preferencial na adesão e política de retenção ativa desde o primeiro mês.</p></details>
+      <details><summary>“Faixa única não desequilibra a carteira com servidores mais velhos?”</summary>
+        <p>É a condição do produto no credenciamento, e é justamente ela que simplifica a venda e elimina o
+        cancelamento por mudança de faixa. O equilíbrio se dá pelo mix: massa crítica, desenho de coparticipação
+        e escala sobre uma base de 64 mil titulares. Quem não tiver apetite para faixa única não deve entrar nesta frente.</p></details>
+      <details><summary>“Se o credenciamento é aberto, todo mundo entra. Qual é a vantagem?”</summary>
+        <p>Exatamente por isso a disputa não é jurídica, é comercial. A vantagem está em chegar primeiro, com
+        tabela clara e comunicação organizada junto à base. O planejamento de comunicação estratégica executado
+        por empresas do grupo é o que diferencia a operação da força de vendas dos demais habilitados.</p></details>
+      <details><summary>“A Prefeitura assume alguma obrigação financeira?”</summary>
+        <p>Nenhuma. Toda a cobrança e o faturamento, com ônus e bônus, ficam entre a administradora ou operadora
+        e o servidor. Ao Município cabe apenas o apoio institucional e formal ao projeto.</p></details>
+      <details><summary>“E se o projeto mudar de desenho antes de abrir?”</summary>
+        <p>O projeto já está autorizado e aprovado pela estrutura de governo municipal e está em fase final.
+        Os pontos remanescentes serão fixados em reunião com o secretário responsável — participar dessa
+        definição é precisamente a janela que este material abre.</p></details>
+      <details><summary>“O auxílio funeral precisa de novo decreto?”</summary>
+        <p>Não. O credenciamento pela Seplag se apoia em decreto já ativo. O caminho jurídico está aberto; o que
+        falta é execução comercial.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ROTA ======================= -->
+<section id="rota">
+  <div class="wrap">
+    <div class="eyebrow">07 · Rota de conversão</div>
+    <div class="rule"></div>
+    <h2>Do alinhamento à base ativada</h2>
+    <p class="lead">Cinco etapas — e a mais decisiva delas já tem data marcada por conta do estágio do projeto.</p>
+
+    <div class="tl">
+      <div class="tlItem done"><div class="pt">1</div><div><b>Alinhamento com o aliado</b><span>Apetite, rede e viabilidade da tabela em faixa única</span></div></div>
+      <div class="tlItem"><div class="pt">2</div><div><b>Reunião com o secretário</b><span>Definição dos termos finais da frente de saúde</span></div></div>
+      <div class="tlItem"><div class="pt">3</div><div><b>Habilitação</b><span>Instrução documental junto ao IPM e à Seplag</span></div></div>
+      <div class="tlItem"><div class="pt">4</div><div><b>Campanha e comunicação</b><span>Planejamento estratégico e material da força de vendas</span></div></div>
+      <div class="tlItem"><div class="pt">5</div><div><b>Ativação da base</b><span>Adesão servidor a servidor e régua de retenção</span></div></div>
+    </div>
+
+    <h3 style="margin-top:56px">Com quem falar — e o que dizer</h3>
+    <div class="tblScroll">
+      <table>
+        <thead><tr><th>Interlocutor</th><th>O que o motiva</th><th>Argumento-âncora</th></tr></thead>
+        <tbody>
+          <tr><td>Secretário responsável pelo projeto</td><td>Entrega ao servidor sem custo ao Município</td><td>“Benefício estruturado, sem qualquer envolvimento financeiro da Prefeitura.”</td></tr>
+          <tr><td>Direção do IPM</td><td>Amplitude e lisura do credenciamento</td><td>“Credenciamento amplo: quantas operadoras quiserem, todas nas mesmas regras.”</td></tr>
+          <tr><td>Seplag</td><td>Execução dentro do decreto vigente</td><td>“O instrumento já existe — o que falta é operação comercial organizada.”</td></tr>
+          <tr><td>Sindicatos e associações</td><td>Ganho concreto para a categoria</td><td>“Faixa única para qualquer idade e cobertura familiar por R$ 47,90.”</td></tr>
+          <tr><td>Operadora ou administradora</td><td>Escala e previsibilidade</td><td>“289 mil titulares em duas bases, com canal institucional de comunicação.”</td></tr>
+          <tr><td>Diretoria comercial do aliado</td><td>Custo de aquisição</td><td>“Base concentrada, comunicação estratégica pronta e produto de baixo atrito.”</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <div class="eyebrow">Da estratégia à execução</div>
+      <div class="fname" style="margin-top:14px">Fred Ponte</div>
+      <div class="frole">CHIEF STRATEGY OFFICER — STRATEGOS AI CONSULTING</div>
+      <div class="fcontact">fp@strategos.ia.br<br>+55 85 9 8156-5633<br>Fortaleza · Ceará · Brasil</div>
+    </div>
+    <div class="fnote">
+      <b style="color:var(--gold)">DOCUMENTO CONFIDENCIAL</b><br>
+      Material de habilitação comercial — distribuição restrita ao aliado autorizado.<br><br>
+      Este painel descreve a estrutura dos credenciamentos e cenários de referência comercial. Condições
+      definitivas de produto, tabela e habilitação são as constantes dos respectivos instrumentos oficiais.<br><br>
+      © 2026 Strategos AI Consulting — GEIC
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var el = function(id){ return document.getElementById(id); };
+  var fmt = function(n,d){ return Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); };
+  var money = function(v){
+    if(v >= 1e6) return 'R$ ' + fmt(v/1e6,1) + ' <small>mi</small>';
+    if(v >= 1e3) return 'R$ ' + fmt(v/1e3,0) + ' <small>mil</small>';
+    return 'R$ ' + fmt(v,0);
+  };
+
+  /* ---------- cenários da frente de saúde ---------- */
+  var CEN = {
+    a:{tag:'CENÁRIO A · MODELO DE COBRANÇA', t:'Boletagem direta ao servidor',
+       d:'A cobrança chega ao servidor por boleto emitido pela própria operadora ou administradora, sem averbação em folha e sem intermediação da Prefeitura.',
+       i:['Abertura mais rápida: não depende de rotina de consignação',
+          'Prefeitura fora da relação financeira, apenas com apoio institucional',
+          'Risco de inadimplência integralmente do credenciado',
+          'Exige régua de cobrança e débito automático como opção na adesão']},
+    b:{tag:'CENÁRIO B · POSICIONAMENTO DO PRODUTO', t:'Complementaridade ao instituto de saúde',
+       d:'O plano entra como camada complementar à cobertura já existente do instituto de saúde do servidor, e não como substituto dela.',
+       i:['Não confronta o benefício que o servidor já possui',
+          'Reduz a objeção de “já tenho plano”',
+          'Amplia o público elegível dentro da mesma base',
+          'Permite desenho de produto focado no que hoje não é coberto']},
+    c:{tag:'CENÁRIO C · POLÍTICA DE PREÇO', t:'Faixa única de valor',
+       d:'Valor único para qualquer faixa etária, sem escalonamento por idade ao longo do contrato.',
+       i:['Elimina o reajuste por mudança de faixa etária',
+          'Simplifica radicalmente a comunicação e a venda',
+          'Protege o servidor mais velho, público de maior adesão',
+          'Exige apetite da operadora para o mix da carteira']}
+  };
+  function pickCen(k){
+    var n = CEN[k];
+    Array.prototype.forEach.call(document.querySelectorAll('.pk'), function(b){
+      b.classList.toggle('on', b.dataset.cen === k);
+    });
+    el('cenDetail').innerHTML = '<div class="tag">'+n.tag+'</div><h3>'+n.t+'</h3>' +
+      '<p style="font-size:14.5px">'+n.d+'</p>' +
+      '<div class="tag" style="margin-top:22px">O QUE ISSO SIGNIFICA NA OPERAÇÃO</div>' +
+      '<ul>'+ n.i.map(function(x){return '<li>'+x+'</li>';}).join('') +'</ul>';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.pk'), function(b){
+    b.addEventListener('click', function(){ pickCen(b.dataset.cen); });
+  });
+  pickCen('a');
+
+  /* ---------- matriz de acomodação x coparticipação ---------- */
+  var MX = {
+    'ap-com':'<b>Apartamento com coparticipação.</b> Mensalidade única para qualquer idade, com acomodação individual e pagamento adicional na utilização. É a combinação de maior conforto com mensalidade contida — indicada para o servidor que usa pouco e valoriza acomodação.',
+    'ap-sem':'<b>Apartamento sem coparticipação.</b> Mensalidade única para qualquer idade, acomodação individual e uso livre, sem cobrança por utilização. É o topo da tabela e o produto de maior previsibilidade de despesa para o servidor.',
+    'ef-com':'<b>Enfermaria com coparticipação.</b> Mensalidade única para qualquer idade, na configuração de menor entrada. É a porta de acesso do produto e o principal vetor de volume dentro da base.',
+    'ef-sem':'<b>Enfermaria sem coparticipação.</b> Mensalidade única para qualquer idade, com uso livre. Equilibra preço de entrada e ausência de custo por utilização — combinação de maior aderência em famílias com uso frequente.'
+  };
+  function pickMx(k){
+    Array.prototype.forEach.call(document.querySelectorAll('.mx'), function(b){
+      b.classList.toggle('on', b.dataset.mx === k);
+    });
+    el('mxOut').innerHTML = MX[k] + ' A tabela específica de cada combinação é definida pela operadora credenciada.';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.mx'), function(b){
+    b.addEventListener('click', function(){ pickMx(b.dataset.mx); });
+  });
+  pickMx('ap-com');
+
+  /* ---------- simulador ---------- */
+  var BASE_S = 64000, BASE_F = 225000, PRECO_F = 47.90;
+  var adS=el('adS'), vidasS=el('vidasS'), ticketS=el('ticketS'), adF=el('adF'), vidasF=el('vidasF');
+
+  function calc(){
+    var pS = +adS.value/100, vS = +vidasS.value/10, tS = +ticketS.value;
+    var pF = +adF.value/100, vF = +vidasF.value/10;
+    var titS = BASE_S*pS, titF = BASE_F*pF;
+    var vidasSaude = titS*vS, vidasFuneral = titF*vF;
+    var recS = vidasSaude*tS, recF = titF*PRECO_F;
+    return {
+      pS:pS, vS:vS, tS:tS, pF:pF, vF:vF,
+      titS:titS, titF:titF, tit:titS+titF,
+      vidasSaude:vidasSaude, vidasFuneral:vidasFuneral, vidas:vidasSaude+vidasFuneral,
+      recS:recS, recF:recF, mes:recS+recF, ano:(recS+recF)*12
+    };
+  }
+
+  var REC = [
+    {k:'recS', nm:'Plano de saúde · IPM',   c:'#C9A861'},
+    {k:'recF', nm:'Auxílio funeral · Seplag', c:'#7FB394'}
+  ];
+
+  function render(){
+    el('vAdS').textContent = adS.value;
+    el('vVidasS').textContent = fmt(+vidasS.value/10,1);
+    el('vTicketS').textContent = fmt(+ticketS.value);
+    el('vAdF').textContent = adF.value;
+    el('vVidasF').textContent = fmt(+vidasF.value/10,1);
+
+    var r = calc();
+
+    el('kMes').innerHTML   = money(r.mes);
+    el('kAno').innerHTML   = money(r.ano);
+    el('kTit').innerHTML   = fmt(Math.round(r.tit)) + ' <small>titulares</small>';
+    el('kVidas').innerHTML = fmt(Math.round(r.vidas)) + ' <small>vidas</small>';
+    el('kAdesoes').innerHTML = fmt(Math.round(r.tit));
+    el('kMeta').innerHTML    = fmt(Math.round(r.tit/12)) + ' /mês';
+    el('kTicket').innerHTML  = r.tit ? 'R$ ' + fmt(r.mes/r.tit,0) : '—';
+
+    var stack = el('stack'), legend = el('legend');
+    stack.innerHTML = ''; legend.innerHTML = '';
+    REC.forEach(function(item){
+      var v = r[item.k], pct = r.mes ? (v/r.mes*100) : 0;
+      var d = document.createElement('div');
+      d.style.width = pct.toFixed(2)+'%';
+      d.style.background = item.c;
+      d.title = item.nm + ' — ' + Math.round(pct) + '%';
+      stack.appendChild(d);
+      var li = document.createElement('div');
+      li.innerHTML = '<span class="nm"><i style="background:'+item.c+'"></i>'+item.nm+'</span>' +
+                     '<span class="val">'+money(v)+'</span>';
+      legend.appendChild(li);
+    });
+
+    var flows = el('flows'); flows.innerHTML = '';
+    var rows = [
+      {nm:'Titulares de saúde · IPM',  pct:r.pS*100, qt:fmt(Math.round(r.titS))+' de 64 mil',  c:'#C9A861'},
+      {nm:'Titulares funeral · Seplag',pct:r.pF*100, qt:fmt(Math.round(r.titF))+' de 225 mil', c:'#7FB394'},
+      {nm:'Vidas cobertas · saúde',    pct:Math.min(100,r.vidasSaude/BASE_S*100),  qt:fmt(Math.round(r.vidasSaude))+' vidas', c:'#8FA9C9'},
+      {nm:'Vidas cobertas · funeral',  pct:Math.min(100,r.vidasFuneral/BASE_F*100),qt:fmt(Math.round(r.vidasFuneral))+' vidas', c:'#B08A6B'}
+    ];
+    rows.forEach(function(f){
+      var row = document.createElement('div');
+      row.className = 'flowrow';
+      row.innerHTML = '<span class="nm">'+f.nm+'</span>' +
+        '<span class="flowbar"><i style="width:'+Math.min(100,f.pct).toFixed(1)+'%;background:'+f.c+'"></i></span>' +
+        '<span class="qt">'+f.qt+'</span>';
+      flows.appendChild(row);
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.scen button'), function(b){
+      b.classList.toggle('on', +b.dataset.s === +adS.value && +b.dataset.f === +adF.value);
+    });
+  }
+
+  [adS,vidasS,ticketS,adF,vidasF].forEach(function(s){ s.addEventListener('input', render); });
+  Array.prototype.forEach.call(document.querySelectorAll('.scen button'), function(b){
+    b.addEventListener('click', function(){
+      adS.value = b.dataset.s; adF.value = b.dataset.f; render();
+    });
+  });
+  render();
+
+  /* ---------- nav ativa ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function spy(){
+    var y = window.scrollY + 110, cur = 0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop <= y) cur = i; });
+    links.forEach(function(a,i){ a.classList.toggle('on', i===cur); });
+  }
+  window.addEventListener('scroll', spy, {passive:true}); spy();
+})();
+</script>
+</body>
+</html>
